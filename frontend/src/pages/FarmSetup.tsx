@@ -1,5 +1,5 @@
 import type React from "react";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { farmService, locationService } from "../services/api";
 import type { Farm, GeocodedLocation } from "../types";
 
@@ -18,18 +18,18 @@ export const FarmSetup: React.FC = () => {
 		text: string;
 	} | null>(null);
 
-	useEffect(() => {
-		loadFarms();
-	}, []);
-
-	const loadFarms = async () => {
+	const loadFarms = useCallback(async () => {
 		try {
 			const list = await farmService.listFarms();
 			setFarms(list);
 		} catch (err: unknown) {
 			console.error("Failed to load farms", err);
 		}
-	};
+	}, []);
+
+	useEffect(() => {
+		loadFarms();
+	}, [loadFarms]);
 
 	const handleGeocode = async () => {
 		if (!locationQuery.trim()) return;

@@ -1,4 +1,5 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
+import { CloudMonitor } from "./cloud/CloudMonitor";
 import Layout from "./components/Layout";
 import About from "./pages/About";
 import AdvisoryHistory from "./pages/AdvisoryHistory";
@@ -16,6 +17,7 @@ function App() {
 			<Routes>
 				<Route path="/" element={<Layout />}>
 					<Route index element={<Dashboard />} />
+					<Route path="cloud" element={<CloudMonitor />} />
 					<Route path="farm" element={<FarmSetup />} />
 					<Route path="soil" element={<Soil />} />
 					<Route path="disease" element={<Disease />} />

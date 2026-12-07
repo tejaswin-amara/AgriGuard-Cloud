@@ -18,16 +18,16 @@ React + TypeScript frontend for the AgriGuard AI prototype.
 
 The current router exposes:
 
-| Path | Page |
-|---|---|
-| `/` | Farm Intelligence Dashboard |
-| `/farm` | Farm Setup |
-| `/soil` | Soil Health Analysis |
-| `/disease` | Crop Leaf Disease Inference |
-| `/insights` | Insights |
-| `/history` | Advisory Audit Trail |
-| `/responsible-ai` | Responsible AI |
-| `/about` | About |
+| Path              | Page                        |
+| ----------------- | --------------------------- |
+| `/`               | Farm Intelligence Dashboard |
+| `/farm`           | Farm Setup                  |
+| `/soil`           | Soil Health Analysis        |
+| `/disease`        | Crop Leaf Disease Inference |
+| `/insights`       | Insights                    |
+| `/history`        | Advisory Audit Trail        |
+| `/responsible-ai` | Responsible AI              |
+| `/about`          | About                       |
 
 ## Development
 

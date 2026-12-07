@@ -1,5 +1,5 @@
 import type React from "react";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { FreshnessBadge } from "../components/FreshnessBadge";
 import { ProvenanceBadge } from "../components/ProvenanceBadge";
 import { RiskCard } from "../components/RiskCard";
@@ -13,11 +13,7 @@ export const Dashboard: React.FC = () => {
 	const [isLoading, setIsLoading] = useState(false);
 	const [error, setError] = useState<string | null>(null);
 
-	useEffect(() => {
-		loadFarms();
-	}, []);
-
-	const loadFarms = async () => {
+	const loadFarms = useCallback(async () => {
 		try {
 			const list = await farmService.listFarms();
 			setFarms(list);
@@ -27,15 +23,13 @@ export const Dashboard: React.FC = () => {
 		} catch (err: unknown) {
 			console.error(err);
 		}
-	};
+	}, []);
 
 	useEffect(() => {
-		if (selectedFarmId) {
-			loadContext(selectedFarmId);
-		}
-	}, [selectedFarmId]);
+		loadFarms();
+	}, [loadFarms]);
 
-	const loadContext = async (farmId: number) => {
+	const loadContext = useCallback(async (farmId: number) => {
 		setIsLoading(true);
 		setError(null);
 		try {
@@ -50,7 +44,13 @@ export const Dashboard: React.FC = () => {
 		} finally {
 			setIsLoading(false);
 		}
-	};
+	}, []);
+
+	useEffect(() => {
+		if (selectedFarmId) {
+			loadContext(selectedFarmId);
+		}
+	}, [selectedFarmId, loadContext]);
 
 	if (farms.length === 0) {
 		return (

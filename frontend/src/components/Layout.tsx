@@ -40,6 +40,9 @@ export const Layout: React.FC = () => {
 							<NavLink to="/" end className={navClass}>
 								Dashboard
 							</NavLink>
+							<NavLink to="/cloud" className={navClass}>
+								Field Monitor
+							</NavLink>
 							<NavLink to="/farm" className={navClass}>
 								Farms
 							</NavLink>

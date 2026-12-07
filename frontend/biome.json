@@ -1,52 +1,52 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.6.5/schema.json",
-  "linter": {
-    "enabled": true,
-    "rules": {
-      "preset": "recommended",
-      "suspicious": {
-        "noArrayIndexKey": "off"
-      },
-      "a11y": {
-        "noSvgWithoutTitle": "off",
-        "noLabelWithoutControl": "off"
-      },
-      "style": {
-        "noNonNullAssertion": "off"
-      }
-    }
-  },
-  "formatter": {
-    "enabled": true,
-    "indentStyle": "space",
-    "indentWidth": 2
-  },
-  "css": {
-    "parser": {
-      "cssModules": true
-    },
-    "formatter": {
-      "enabled": false
-    }
-  },
-  "files": {
-    "includes": [
-      "**",
-      "!src/index.css",
-      "!!dist/**",
-      "!!test-results/**",
-      "!!playwright-report/**"
-    ]
-  },
-  "overrides": [
-    {
-      "includes": ["tsconfig*.json"],
-      "json": {
-        "parser": {
-          "allowComments": true,
-          "allowTrailingCommas": true
-        }
-      }
-    }
-  ]
+	"$schema": "https://biomejs.dev/schemas/2.6.5/schema.json",
+	"linter": {
+		"enabled": true,
+		"rules": {
+			"preset": "recommended",
+			"suspicious": {
+				"noArrayIndexKey": "off"
+			},
+			"a11y": {
+				"noSvgWithoutTitle": "off",
+				"noLabelWithoutControl": "off"
+			},
+			"style": {
+				"noNonNullAssertion": "off"
+			}
+		}
+	},
+	"formatter": {
+		"enabled": true,
+		"indentStyle": "tab",
+		"indentWidth": 2
+	},
+	"css": {
+		"parser": {
+			"cssModules": true
+		},
+		"formatter": {
+			"enabled": false
+		}
+	},
+	"files": {
+		"includes": [
+			"**",
+			"!src/index.css",
+			"!!dist",
+			"!!test-results",
+			"!!playwright-report"
+		]
+	},
+	"overrides": [
+		{
+			"includes": ["tsconfig*.json"],
+			"json": {
+				"parser": {
+					"allowComments": true,
+					"allowTrailingCommas": true
+				}
+			}
+		}
+	]
 }
