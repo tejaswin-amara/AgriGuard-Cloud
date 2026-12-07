@@ -1,0 +1,46 @@
+# Local stack for the cloud service: docker compose -f docker-compose.cloud.yml --profile local up --build
+# Uses DynamoDB Local; no AWS account needed. Dummy credentials are for the local emulator only.
+services:
+  dynamodb-local:
+    image: amazon/dynamodb-local
+    command: -jar DynamoDBLocal.jar -sharedDb -inMemory
+    ports: ["8001:8000"]
+    profiles: ["local"]
+
+  init-tables:
+    build: { context: ., dockerfile: backend/Dockerfile.cloud }
+    command: ["python", "-m", "app.cloud.repositories.tables"]
+    environment: &aws-local
+      AWS_REGION: ap-south-1
+      AWS_ACCESS_KEY_ID: local
+      AWS_SECRET_ACCESS_KEY: local
+      STORAGE_BACKEND: dynamodb
+      DDB_ENDPOINT_URL: http://dynamodb-local:8000
+    depends_on: [dynamodb-local]
+    profiles: ["local"]
+    restart: "no"
+
+  backend:
+    build: { context: ., dockerfile: backend/Dockerfile.cloud }
+    environment:
+      <<: *aws-local
+      ADMIN_TOKEN: ${ADMIN_TOKEN:-local-admin-token}
+      LOG_FORMAT: text
+    depends_on:
+      init-tables: { condition: service_completed_successfully }
+    expose: ["8000"]
+    profiles: ["local"]
+
+  frontend:
+    build: ./frontend
+    ports: ["8080:80"]
+    depends_on: [backend]
+    profiles: ["local"]
+
+  # Start after you registered devices: docker compose -f docker-compose.cloud.yml --profile sim up simulator
+  simulator:
+    build: ./simulator
+    command: ["--api", "http://backend:8000/api/v1", "--devices", "/data/devices.json", "--interval", "10"]
+    volumes: ["./simulator/devices.json:/data/devices.json:ro"]
+    depends_on: [backend]
+    profiles: ["sim"]

@@ -1,0 +1,4 @@
+[
+  {"device_id": "d001", "api_key": "REPLACE_WITH_KEY_FROM_REGISTRATION", "profile": {"base_temp": 28.0, "base_soil": 45.0}},
+  {"device_id": "d002", "api_key": "REPLACE_WITH_KEY_FROM_REGISTRATION", "profile": {"base_temp": 30.0, "base_humidity": 55.0}}
+]

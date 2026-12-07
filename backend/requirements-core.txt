@@ -1,0 +1,8 @@
+# Runtime dependencies for the deployed cloud image (no ML stack). Direct dependencies pinned exactly, newest
+# releases at least 14 days old on 2026-11-25. Generate a hashed lockfile in Sprint 0
+# (uv pip compile requirements-core.txt --generate-hashes; confirm flags in current uv docs).
+fastapi==0.163.1
+uvicorn[standard]==0.54.0
+pydantic==2.14.3
+pydantic-settings==2.16.3
+boto3==1.44.0
