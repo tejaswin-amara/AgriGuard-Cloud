@@ -1,0 +1,20 @@
+# Copy to terraform.tfvars (git-ignored). No secrets here.
+region      = "ap-south-1"
+alert_email = "you@example.com"
+
+# Cost and demo knobs
+enable_nat_gateway        = true  # ADR-0008
+instance_type             = "t3.small"
+cpu_credits               = "standard"
+asg_min                   = 2
+asg_desired               = 2
+asg_max                   = 4
+scale_requests_per_target = 100  # lower (for example 20) only for a scale-out demo
+monthly_budget_usd        = 25
+
+# HTTPS options (ADR-0009): CloudFront needs no domain; an ACM certificate does
+enable_cloudfront   = false
+acm_certificate_arn = ""
+
+# Lab accounts that cannot create IAM roles
+existing_instance_profile_name = ""

@@ -1,0 +1,33 @@
+#!/bin/bash
+# Instance bootstrap (user-data). Idempotent enough to re-run by hand over SSM Session Manager.
+set -euo pipefail
+exec > >(tee /var/log/agri-bootstrap.log) 2>&1
+
+dnf install -y docker amazon-cloudwatch-agent
+systemctl enable --now docker
+
+cat > /opt/aws/amazon-cloudwatch-agent/etc/amazon-cloudwatch-agent.json <<'JSON'
+${agent_config}
+JSON
+/opt/aws/amazon-cloudwatch-agent/bin/amazon-cloudwatch-agent-ctl -a fetch-config -m ec2 -s \
+  -c file:/opt/aws/amazon-cloudwatch-agent/etc/amazon-cloudwatch-agent.json
+
+# The admin token lives in SSM Parameter Store (SecureString), never in user-data or tofu state.
+export ADMIN_TOKEN="$(aws ssm get-parameter --name '${admin_ssm_param}' --with-decryption \
+  --query Parameter.Value --output text --region ${region})"
+
+aws ecr get-login-password --region ${region} | docker login --username AWS --password-stdin ${registry}
+docker network create agri 2>/dev/null || true
+docker rm -f backend frontend 2>/dev/null || true
+
+docker run -d --name backend --network agri --restart unless-stopped \
+  --log-driver awslogs --log-opt awslogs-region=${region} --log-opt awslogs-group=/agri/backend \
+  -e STORAGE_BACKEND=dynamodb -e AWS_REGION=${region} -e LOG_FORMAT=json \
+  -e INGEST_RATE_PER_MINUTE=${ingest_rate_per_minute} -e ADMIN_TOKEN \
+  ${backend_image}
+
+docker run -d --name frontend --network agri --restart unless-stopped -p 80:80 \
+  --log-driver awslogs --log-opt awslogs-region=${region} --log-opt awslogs-group=/agri/nginx \
+  ${frontend_image}
+
+unset ADMIN_TOKEN

@@ -1,0 +1,11 @@
+# Optional remote state. Copy to backend.tf, create the bucket and lock table once (outside this stack), then
+# `tofu init -migrate-state`. The demo can use local state; never commit state files.
+terraform {
+  backend "s3" {
+    bucket         = "REPLACE-your-state-bucket"
+    key            = "agri-monitor/terraform.tfstate"
+    region         = "ap-south-1"
+    dynamodb_table = "REPLACE-your-lock-table"
+    encrypt        = true
+  }
+}
