@@ -1,0 +1,423 @@
+{
+ "schema": 1,
+ "classes": [
+  {
+   "id": "C01",
+   "legacy": "3.1",
+   "name": "Start, scope, choose stack",
+   "keywords": [
+    "start",
+    "new project",
+    "scaffold",
+    "bootstrap",
+    "choose stack",
+    "which stack",
+    "scope"
+   ],
+   "gate": "detect_archetype.py + adoption gate",
+   "reference": "03"
+  },
+  {
+   "id": "C02",
+   "legacy": "3.2",
+   "name": "Architecture and stack decision",
+   "keywords": [
+    "architecture",
+    "adr",
+    "design doc",
+    "trade-off",
+    "tradeoff",
+    "should we use",
+    "stack decision",
+    "c4"
+   ],
+   "gate": "skills/adr-writer + ADR_TEMPLATE.md + trade-off matrix",
+   "reference": "01,03"
+  },
+  {
+   "id": "C03",
+   "legacy": "3.3",
+   "name": "Debug failure or flaky test",
+   "keywords": [
+    "bug",
+    "debug",
+    "flaky",
+    "crash",
+    "stack trace",
+    "fails",
+    "failing",
+    "regression",
+    "root cause",
+    "not working"
+   ],
+   "gate": "failing reproduction first, then root cause",
+   "reference": "01"
+  },
+  {
+   "id": "C04",
+   "legacy": "3.4",
+   "name": "CI/CD and release automation",
+   "keywords": [
+    "ci",
+    "cd",
+    "github actions",
+    "workflow",
+    "pipeline",
+    "release",
+    "changelog",
+    "deploy pipeline"
+   ],
+   "gate": "check_pins.py + actionlint + zizmor",
+   "reference": "06"
+  },
+  {
+   "id": "C05",
+   "legacy": "3.5",
+   "name": "Security review and threat modeling",
+   "keywords": [
+    "security",
+    "threat",
+    "stride",
+    "vulnerability",
+    "cve",
+    "owasp",
+    "secrets",
+    "auth review",
+    "pentest"
+   ],
+   "gate": "STRIDE_TEMPLATE.md + gitleaks + osv-scanner",
+   "reference": "04,06"
+  },
+  {
+   "id": "C06",
+   "legacy": "3.6",
+   "name": "Dependency and plugin vetting",
+   "keywords": [
+    "dependency",
+    "package",
+    "library choice",
+    "add dependency",
+    "plugin",
+    "vet",
+    "supply chain",
+    "typosquat"
+   ],
+   "gate": "check_dependency.py (adoption gate)",
+   "reference": "06"
+  },
+  {
+   "id": "C07",
+   "legacy": "3.7",
+   "name": "License and compliance triage",
+   "keywords": [
+    "license",
+    "licence",
+    "gpl",
+    "agpl",
+    "sbom",
+    "compliance",
+    "pii",
+    "gdpr"
+   ],
+   "gate": "license-policy.json + SBOM",
+   "reference": "06"
+  },
+  {
+   "id": "C08",
+   "legacy": "3.8",
+   "name": "Database schema change and migration",
+   "keywords": [
+    "migration",
+    "schema",
+    "alter table",
+    "index",
+    "backfill",
+    "database change",
+    "postgres",
+    "mysql"
+   ],
+   "gate": "lint_migration.py",
+   "reference": "04"
+  },
+  {
+   "id": "C09",
+   "legacy": "3.9",
+   "name": "API design, versioning, contracts",
+   "keywords": [
+    "api design",
+    "openapi",
+    "grpc",
+    "protobuf",
+    "contract",
+    "breaking change",
+    "versioning",
+    "rest"
+   ],
+   "gate": "spectral + oasdiff + buf",
+   "reference": "03"
+  },
+  {
+   "id": "C10",
+   "legacy": "3.10",
+   "name": "Web service, jobs, auth, realtime",
+   "keywords": [
+    "backend",
+    "queue",
+    "job",
+    "worker",
+    "auth",
+    "session",
+    "websocket",
+    "realtime",
+    "rate limit",
+    "idempotency",
+    "cache"
+   ],
+   "gate": "timeouts, rate limits, idempotency, OpenTelemetry",
+   "reference": "03,04"
+  },
+  {
+   "id": "C11",
+   "legacy": "3.11",
+   "name": "Web interface and state",
+   "keywords": [
+    "frontend",
+    "react",
+    "next.js",
+    "ui",
+    "component",
+    "state management",
+    "css",
+    "bundle size"
+   ],
+   "gate": "Lighthouse + Playwright + axe + knip",
+   "reference": "03"
+  },
+  {
+   "id": "C12",
+   "legacy": "3.12",
+   "name": "Animation, scroll, 3D",
+   "keywords": [
+    "animation",
+    "gsap",
+    "lenis",
+    "scroll",
+    "three.js",
+    "motion",
+    "parallax",
+    "3d"
+   ],
+   "gate": "scan_motion.py",
+   "reference": "06"
+  },
+  {
+   "id": "C13",
+   "legacy": "3.13",
+   "name": "Accessibility audit (WCAG 2.2)",
+   "keywords": [
+    "accessibility",
+    "a11y",
+    "wcag",
+    "screen reader",
+    "contrast",
+    "keyboard navigation",
+    "aria"
+   ],
+   "gate": "axe-core + criterion citations",
+   "reference": "03"
+  },
+  {
+   "id": "C14",
+   "legacy": "3.14",
+   "name": "Mobile and desktop apps",
+   "keywords": [
+    "mobile",
+    "ios",
+    "android",
+    "expo",
+    "react native",
+    "flutter",
+    "electron",
+    "tauri",
+    "app store"
+   ],
+   "gate": "maestro flows + CI-isolated signing",
+   "reference": "08"
+  },
+  {
+   "id": "C15",
+   "legacy": "3.15",
+   "name": "Firmware, RTOS, embedded",
+   "keywords": [
+    "firmware",
+    "embedded",
+    "rtos",
+    "stm32",
+    "esp32",
+    "zephyr",
+    "microcontroller",
+    "hal",
+    "can bus",
+    "pid"
+   ],
+   "gate": "host HAL tests + cppcheck + size budget",
+   "reference": "08"
+  },
+  {
+   "id": "C16",
+   "legacy": "3.16",
+   "name": "LLM features, RAG, evaluation",
+   "keywords": [
+    "llm",
+    "rag",
+    "prompt",
+    "embedding",
+    "eval",
+    "chatbot",
+    "token budget",
+    "vector"
+   ],
+   "gate": "promptfoo/deepeval + PI canaries + token budgets",
+   "reference": "06,08"
+  },
+  {
+   "id": "C17",
+   "legacy": "3.17",
+   "name": "Data pipelines and analytics",
+   "keywords": [
+    "data pipeline",
+    "etl",
+    "dbt",
+    "airflow",
+    "dagster",
+    "analytics",
+    "dataframe",
+    "warehouse"
+   ],
+   "gate": "dbt build / great_expectations + sqlfluff",
+   "reference": "08"
+  },
+  {
+   "id": "C18",
+   "legacy": "3.18",
+   "name": "Infrastructure as Code and Kubernetes",
+   "keywords": [
+    "terraform",
+    "opentofu",
+    "kubernetes",
+    "k8s",
+    "helm",
+    "docker",
+    "infrastructure",
+    "argocd",
+    "gitops"
+   ],
+   "gate": "tofu validate + tflint + checkov + helm lint",
+   "reference": "03,08"
+  },
+  {
+   "id": "C19",
+   "legacy": "3.19",
+   "name": "Monitoring, alerts, SLOs",
+   "keywords": [
+    "monitoring",
+    "alert",
+    "slo",
+    "sli",
+    "observability",
+    "prometheus",
+    "grafana",
+    "burn rate",
+    "incident",
+    "postmortem"
+   ],
+   "gate": "slo_calc.py + sloth + runbooks",
+   "reference": "05"
+  },
+  {
+   "id": "C20",
+   "legacy": "3.20",
+   "name": "Test strategy and quality gates",
+   "keywords": [
+    "test strategy",
+    "unit test",
+    "coverage",
+    "mutation",
+    "integration test",
+    "tdd",
+    "quality gate",
+    "lint"
+   ],
+   "gate": "test pyramid + testcontainers",
+   "reference": "04"
+  },
+  {
+   "id": "C21",
+   "legacy": "3.21",
+   "name": "Smart contracts",
+   "keywords": [
+    "solidity",
+    "smart contract",
+    "foundry",
+    "hardhat",
+    "erc20",
+    "blockchain",
+    "audit contract"
+   ],
+   "gate": "forge test + slither + independent audit",
+   "reference": "08"
+  },
+  {
+   "id": "C22",
+   "legacy": "3.22",
+   "name": "AI agents, skills, MCP servers",
+   "keywords": [
+    "agent",
+    "skill",
+    "mcp",
+    "tool use",
+    "claude code",
+    "agents.md",
+    "sandbox",
+    "hook",
+    "prompt injection"
+   ],
+   "gate": "verify_agent_safety.py + guard_hook.py",
+   "reference": "01,06"
+  },
+  {
+   "id": "C23",
+   "legacy": "3.23",
+   "name": "Documentation, READMEs, changelog",
+   "keywords": [
+    "documentation",
+    "readme",
+    "docs",
+    "changelog",
+    "release notes",
+    "typo",
+    "link check"
+   ],
+   "gate": "check_docs.py + markdownlint + lychee + vale",
+   "reference": "03"
+  },
+  {
+   "id": "C24",
+   "legacy": "3.24",
+   "name": "Local environment and git hooks",
+   "keywords": [
+    "dev environment",
+    "setup",
+    "git hooks",
+    "pre-commit",
+    "mise",
+    "direnv",
+    "devcontainer",
+    "onboarding",
+    "env"
+   ],
+   "gate": "mise.toml + lefthook parity with CI",
+   "reference": "03"
+  }
+ ]
+}

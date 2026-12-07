@@ -1,0 +1,6 @@
+site_name: Project
+strict: true
+theme:
+  name: material
+nav:
+  - Home: index.md

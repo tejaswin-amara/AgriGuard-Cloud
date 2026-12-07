@@ -1,0 +1,14 @@
+pre-commit:
+  parallel: true
+  commands:
+    secrets:
+      run: gitleaks git --pre-commit --staged --redact --no-banner
+    pins:
+      glob: ".github/workflows/*.{yml,yaml}"
+      run: python3 skills/pipeline/scripts/check_pins.py .
+    safety:
+      run: python3 skills/pipeline/scripts/verify_agent_safety.py --scan . --fail-on critical
+commit-msg:
+  commands:
+    conventional:
+      run: python3 skills/pipeline/scripts/verify_agent_safety.py --check-commit-msg {1}

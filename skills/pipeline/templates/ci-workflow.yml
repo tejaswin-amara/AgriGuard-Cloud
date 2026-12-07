@@ -1,0 +1,31 @@
+# Replace <sha> by resolving each tag:  git ls-remote --tags https://github.com/OWNER/REPO 'vX.Y.Z' 'vX.Y.Z^{}'
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: step-security/harden-runner@<sha> # vX.Y.Z
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@<sha> # vX.Y.Z
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@<sha> # vX.Y.Z
+        with:
+          python-version: "3.x"
+      - run: python3 skills/pipeline/scripts/run_gate.py . --run --out evidence.md
+      - uses: actions/upload-artifact@<sha> # vX.Y.Z
+        if: always()
+        with:
+          name: gate-evidence
+          path: evidence.md

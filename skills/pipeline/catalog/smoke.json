@@ -1,0 +1,1057 @@
+{
+ "schema": 1,
+ "note": "Fixed fixtures and commands run by scripts/smoke_tools.py. Good fixtures must pass, bad fixtures must fail.",
+ "cases": [
+  {
+   "id": "ruff-good",
+   "tool": "ruff",
+   "cmd": [
+    "ruff",
+    "check",
+    "."
+   ],
+   "expect": "pass",
+   "files": {
+    "a.py": "def add(a: int, b: int) -> int:\n    return a + b\n"
+   },
+   "copy": [
+    "ruff.toml"
+   ]
+  },
+  {
+   "id": "ruff-bad",
+   "tool": "ruff",
+   "cmd": [
+    "ruff",
+    "check",
+    "."
+   ],
+   "expect": "fail",
+   "files": {
+    "a.py": "import os\n"
+   },
+   "copy": [
+    "ruff.toml"
+   ]
+  },
+  {
+   "id": "ruff-format-bad",
+   "tool": "ruff",
+   "cmd": [
+    "ruff",
+    "format",
+    "--check",
+    "."
+   ],
+   "expect": "fail",
+   "files": {
+    "a.py": "x=1\n"
+   },
+   "copy": [
+    "ruff.toml"
+   ]
+  },
+  {
+   "id": "mypy-good",
+   "tool": "mypy",
+   "cmd": [
+    "mypy",
+    "--strict",
+    "."
+   ],
+   "expect": "pass",
+   "files": {
+    "a.py": "def add(a: int, b: int) -> int:\n    return a + b\n"
+   },
+   "copy": [
+    "mypy.ini"
+   ]
+  },
+  {
+   "id": "mypy-bad",
+   "tool": "mypy",
+   "cmd": [
+    "mypy",
+    "--strict",
+    "."
+   ],
+   "expect": "fail",
+   "files": {
+    "a.py": "def f(x):\n    return x\n"
+   },
+   "copy": [
+    "mypy.ini"
+   ]
+  },
+  {
+   "id": "bandit-bad",
+   "tool": "bandit",
+   "cmd": [
+    "bandit",
+    "-r",
+    ".",
+    "-q"
+   ],
+   "expect": "fail",
+   "files": {
+    "a.py": "import subprocess\nsubprocess.call('ls', shell=True)\n"
+   }
+  },
+  {
+   "id": "bandit-good",
+   "tool": "bandit",
+   "cmd": [
+    "bandit",
+    "-r",
+    ".",
+    "-q"
+   ],
+   "expect": "pass",
+   "files": {
+    "a.py": "def add(a: int, b: int) -> int:\n    return a + b\n"
+   }
+  },
+  {
+   "id": "vulture-bad",
+   "tool": "vulture",
+   "cmd": [
+    "vulture",
+    ".",
+    "--min-confidence",
+    "80"
+   ],
+   "expect": "fail",
+   "files": {
+    "a.py": "import os\n"
+   }
+  },
+  {
+   "id": "vulture-good",
+   "tool": "vulture",
+   "cmd": [
+    "vulture",
+    ".",
+    "--min-confidence",
+    "80"
+   ],
+   "expect": "pass",
+   "files": {
+    "a.py": "def add(a: int, b: int) -> int:\n    return a + b\n"
+   }
+  },
+  {
+   "id": "sqlfluff-good",
+   "tool": "sqlfluff",
+   "cmd": [
+    "sqlfluff",
+    "lint",
+    "."
+   ],
+   "expect": "pass",
+   "files": {
+    "q.sql": "SELECT 1 AS a\n"
+   },
+   "copy": [
+    ".sqlfluff"
+   ]
+  },
+  {
+   "id": "sqlfluff-bad",
+   "tool": "sqlfluff",
+   "cmd": [
+    "sqlfluff",
+    "lint",
+    "."
+   ],
+   "expect": "fail",
+   "files": {
+    "q.sql": "select 1 as a\n"
+   },
+   "copy": [
+    ".sqlfluff"
+   ]
+  },
+  {
+   "id": "pytest-hypothesis",
+   "tool": "pytest",
+   "cmd": [
+    "pytest",
+    "-q"
+   ],
+   "expect": "pass",
+   "files": {},
+   "copy": [
+    "pytest.ini",
+    "test_properties.py"
+   ],
+   "copy_as": {
+    "test_properties.py": "tests/test_properties.py"
+   }
+  },
+  {
+   "id": "typos-bad",
+   "tool": "typos",
+   "cmd": [
+    "typos"
+   ],
+   "expect": "fail",
+   "files": {
+    "a.md": "We recieve data.\n"
+   },
+   "copy": [
+    "_typos.toml"
+   ]
+  },
+  {
+   "id": "typos-good",
+   "tool": "typos",
+   "cmd": [
+    "typos"
+   ],
+   "expect": "pass",
+   "files": {
+    "a.md": "We receive data.\n"
+   },
+   "copy": [
+    "_typos.toml"
+   ]
+  },
+  {
+   "id": "zizmor-bad",
+   "tool": "zizmor",
+   "cmd": [
+    "zizmor",
+    "--offline",
+    "--persona=pedantic",
+    "."
+   ],
+   "expect": "fail",
+   "files": {
+    ".github/workflows/a.yml": "on: pull_request_target\njobs:\n  j:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n      - run: echo ${{ github.event.pull_request.title }}\n"
+   }
+  },
+  {
+   "id": "actionlint-bad",
+   "tool": "actionlint",
+   "cmd": [
+    "actionlint"
+   ],
+   "expect": "fail",
+   "files": {
+    ".github/workflows/a.yml": "on: push\njobs:\n  j:\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo ${{ foo.bar }}\n"
+   },
+   "setup": [
+    [
+     "git",
+     "init",
+     "-q"
+    ]
+   ]
+  },
+  {
+   "id": "actionlint-good",
+   "tool": "actionlint",
+   "cmd": [
+    "actionlint"
+   ],
+   "expect": "pass",
+   "files": {
+    ".github/workflows/a.yml": "on: push\njobs:\n  j:\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo hi\n"
+   },
+   "setup": [
+    [
+     "git",
+     "init",
+     "-q"
+    ]
+   ]
+  },
+  {
+   "id": "biome-good",
+   "tool": "biome",
+   "cmd": [
+    "biome",
+    "ci",
+    "."
+   ],
+   "expect": "pass",
+   "files": {
+    "a.js": "const a = 1;\nconsole.log(a);\n"
+   },
+   "copy": [
+    "biome.json"
+   ]
+  },
+  {
+   "id": "biome-bad",
+   "tool": "biome",
+   "cmd": [
+    "biome",
+    "ci",
+    "."
+   ],
+   "expect": "fail",
+   "files": {
+    "a.js": "var a = 1\n"
+   },
+   "copy": [
+    "biome.json"
+   ]
+  },
+  {
+   "id": "markdownlint-bad",
+   "tool": "markdownlint-cli2",
+   "cmd": [
+    "markdownlint-cli2",
+    "**/*.md"
+   ],
+   "expect": "fail",
+   "files": {
+    "a.md": "# A\n\n### B\n"
+   },
+   "copy": [
+    ".markdownlint-cli2.jsonc"
+   ]
+  },
+  {
+   "id": "markdownlint-good",
+   "tool": "markdownlint-cli2",
+   "cmd": [
+    "markdownlint-cli2",
+    "**/*.md"
+   ],
+   "expect": "pass",
+   "files": {
+    "a.md": "# A\n\n## B\n"
+   },
+   "copy": [
+    ".markdownlint-cli2.jsonc"
+   ]
+  },
+  {
+   "id": "cspell-bad",
+   "tool": "cspell",
+   "cmd": [
+    "cspell",
+    "**/*.md"
+   ],
+   "expect": "fail",
+   "files": {
+    "a.md": "We recieve data.\n"
+   }
+  },
+  {
+   "id": "spectral-good",
+   "tool": "spectral",
+   "cmd": [
+    "spectral",
+    "lint",
+    "openapi.yaml"
+   ],
+   "expect": "pass",
+   "files": {},
+   "copy": [
+    "openapi.yaml",
+    ".spectral.yaml"
+   ]
+  },
+  {
+   "id": "spectral-bad",
+   "tool": "spectral",
+   "cmd": [
+    "spectral",
+    "lint",
+    "openapi.yaml"
+   ],
+   "expect": "fail",
+   "files": {
+    "openapi.yaml": "openapi: 3.1.0\ninfo: {title: x, version: '1'}\npaths:\n  /a:\n    get:\n      responses:\n        '200': {description: ok}\n"
+   },
+   "copy": [
+    ".spectral.yaml"
+   ]
+  },
+  {
+   "id": "buf-good",
+   "tool": "buf",
+   "cmd": [
+    "buf",
+    "lint"
+   ],
+   "expect": "pass",
+   "files": {
+    "example/v1/foo.proto": "syntax = \"proto3\";\n\npackage example.v1;\n\nmessage Foo {\n  string id = 1;\n}\n"
+   },
+   "copy": [
+    "buf.yaml"
+   ]
+  },
+  {
+   "id": "buf-bad",
+   "tool": "buf",
+   "cmd": [
+    "buf",
+    "lint"
+   ],
+   "expect": "fail",
+   "files": {
+    "example/v1/foo.proto": "syntax = \"proto3\";\npackage example.v1;\nmessage foo_bar {\n  string Id = 1;\n}\n"
+   },
+   "copy": [
+    "buf.yaml"
+   ]
+  },
+  {
+   "id": "checkov-bad",
+   "tool": "checkov",
+   "cmd": [
+    "checkov",
+    "-d",
+    ".",
+    "--quiet",
+    "--skip-download"
+   ],
+   "expect": "fail",
+   "files": {
+    "Dockerfile": "FROM ubuntu:22.04\nRUN apt-get update\n"
+   },
+   "copy": [
+    ".checkov.yaml"
+   ],
+   "contains": "CKV_DOCKER"
+  },
+  {
+   "id": "hadolint-bad",
+   "tool": "hadolint",
+   "cmd": [
+    "hadolint",
+    "Dockerfile"
+   ],
+   "expect": "fail",
+   "files": {
+    "Dockerfile": "FROM ubuntu:latest\nRUN apt-get install curl\n"
+   },
+   "copy": [
+    ".hadolint.yaml"
+   ]
+  },
+  {
+   "id": "hadolint-good",
+   "tool": "hadolint",
+   "cmd": [
+    "hadolint",
+    "Dockerfile"
+   ],
+   "expect": "pass",
+   "files": {
+    "Dockerfile": "FROM docker.io/library/alpine:3.20\nUSER nobody\nCMD [\"sh\"]\n"
+   },
+   "copy": [
+    ".hadolint.yaml"
+   ]
+  },
+  {
+   "id": "shellcheck-bad",
+   "tool": "shellcheck",
+   "cmd": [
+    "shellcheck",
+    "a.sh"
+   ],
+   "expect": "fail",
+   "files": {
+    "a.sh": "#!/bin/sh\necho $1\n"
+   }
+  },
+  {
+   "id": "shellcheck-good",
+   "tool": "shellcheck",
+   "cmd": [
+    "shellcheck",
+    "a.sh"
+   ],
+   "expect": "pass",
+   "files": {
+    "a.sh": "#!/bin/sh\necho \"$1\"\n"
+   }
+  },
+  {
+   "id": "gitleaks-bad",
+   "tool": "gitleaks",
+   "cmd": [
+    "gitleaks",
+    "dir",
+    "--redact",
+    "--no-banner",
+    "."
+   ],
+   "expect": "fail",
+   "files": {
+    "a.txt": "token = ghp_aB3dE5fG7hJ9kL1mN3pQ5rS7tU9vW1xY3zA5\n"
+   },
+   "copy": [
+    ".gitleaks.toml"
+   ]
+  },
+  {
+   "id": "gitleaks-good",
+   "tool": "gitleaks",
+   "cmd": [
+    "gitleaks",
+    "dir",
+    "--redact",
+    "--no-banner",
+    "."
+   ],
+   "expect": "pass",
+   "files": {
+    "a.txt": "hello\n"
+   },
+   "copy": [
+    ".gitleaks.toml"
+   ]
+  },
+  {
+   "id": "opa-policy",
+   "tool": "opa",
+   "cmd": [
+    "opa",
+    "eval",
+    "-d",
+    "policy.rego",
+    "-i",
+    "input.json",
+    "data.pipeline.deny"
+   ],
+   "expect": "pass",
+   "files": {
+    "input.json": "{\"kind\": \"Deployment\", \"spec\": {\"template\": {\"spec\": {\"containers\": [{\"name\": \"web\", \"image\": \"nginx:1.27\"}]}}}}"
+   },
+   "copy": [
+    "policy.rego"
+   ],
+   "contains": "must pin its image"
+  },
+  {
+   "id": "opa-check",
+   "tool": "opa",
+   "cmd": [
+    "opa",
+    "check",
+    "policy.rego"
+   ],
+   "expect": "pass",
+   "files": {},
+   "copy": [
+    "policy.rego"
+   ]
+  },
+  {
+   "id": "lychee-bad",
+   "tool": "lychee",
+   "cmd": [
+    "lychee",
+    "--offline",
+    "--no-progress",
+    "a.md"
+   ],
+   "expect": "fail",
+   "files": {
+    "a.md": "[x](./missing.md)\n"
+   },
+   "copy": [
+    "lychee.toml"
+   ]
+  },
+  {
+   "id": "lychee-good",
+   "tool": "lychee",
+   "cmd": [
+    "lychee",
+    "--offline",
+    "--no-progress",
+    "a.md"
+   ],
+   "expect": "pass",
+   "files": {
+    "a.md": "[x](./b.md)\n",
+    "b.md": "ok\n"
+   },
+   "copy": [
+    "lychee.toml"
+   ]
+  },
+  {
+   "id": "vale-good",
+   "tool": "vale",
+   "cmd": [
+    "vale",
+    "a.md"
+   ],
+   "expect": "pass",
+   "files": {
+    "a.md": "Plain sentence here.\n",
+    ".vale/styles/.gitkeep": ""
+   },
+   "copy": [
+    ".vale.ini"
+   ]
+  },
+  {
+   "id": "tflint-bad",
+   "tool": "tflint",
+   "cmd": [
+    "tflint"
+   ],
+   "expect": "fail",
+   "files": {
+    "main.tf": "variable \"unused\" {}\n"
+   },
+   "copy": [
+    ".tflint.hcl"
+   ]
+  },
+  {
+   "id": "sloth-generate",
+   "tool": "sloth",
+   "cmd": [
+    "sloth",
+    "generate",
+    "-i",
+    "slo.yml",
+    "-o",
+    "out.yml"
+   ],
+   "expect": "pass",
+   "files": {},
+   "copy": [
+    "slo.yml"
+   ]
+  },
+  {
+   "id": "k6-inspect",
+   "tool": "k6",
+   "cmd": [
+    "k6",
+    "inspect",
+    "k6-smoke.js"
+   ],
+   "expect": "pass",
+   "files": {},
+   "copy": [
+    "k6-smoke.js"
+   ]
+  },
+  {
+   "id": "git-cliff",
+   "tool": "git-cliff",
+   "cmd": [
+    "git-cliff",
+    "--config",
+    "cliff.toml"
+   ],
+   "expect": "pass",
+   "files": {},
+   "copy": [
+    "cliff.toml"
+   ],
+   "contains": "Features",
+   "setup": [
+    [
+     "git",
+     "init",
+     "-q"
+    ],
+    [
+     "git",
+     "-c",
+     "user.name=t",
+     "-c",
+     "user.email=t@x.invalid",
+     "commit",
+     "--allow-empty",
+     "-q",
+     "-m",
+     "feat: add thing"
+    ]
+   ]
+  },
+  {
+   "id": "pip-audit-bad",
+   "tool": "pip-audit",
+   "cmd": [
+    "pip-audit",
+    "-r",
+    "requirements.txt",
+    "--no-deps",
+    "--disable-pip"
+   ],
+   "expect": "fail",
+   "files": {
+    "requirements.txt": "requests==2.19.0\n"
+   }
+  },
+  {
+   "id": "yamllint-bad",
+   "tool": "yamllint",
+   "cmd": [
+    "yamllint",
+    "-d",
+    "relaxed",
+    "."
+   ],
+   "expect": "fail",
+   "files": {
+    "a.yml": "a: 1\na: 2\n"
+   },
+   "copy": [
+    ".yamllint.yaml"
+   ]
+  },
+  {
+   "id": "yamllint-good",
+   "tool": "yamllint",
+   "cmd": [
+    "yamllint",
+    "-d",
+    "relaxed",
+    "."
+   ],
+   "expect": "pass",
+   "files": {
+    "a.yml": "a: 1\n"
+   },
+   "copy": [
+    ".yamllint.yaml"
+   ]
+  },
+  {
+   "id": "codespell-bad",
+   "tool": "codespell",
+   "cmd": [
+    "codespell"
+   ],
+   "expect": "fail",
+   "files": {
+    "a.md": "We recieve data.\n"
+   },
+   "copy": [
+    ".codespellrc"
+   ]
+  },
+  {
+   "id": "codespell-good",
+   "tool": "codespell",
+   "cmd": [
+    "codespell"
+   ],
+   "expect": "pass",
+   "files": {
+    "a.md": "We receive data.\n"
+   },
+   "copy": [
+    ".codespellrc"
+   ]
+  },
+  {
+   "id": "squawk-bad",
+   "tool": "squawk",
+   "cmd": [
+    "squawk",
+    "m.sql"
+   ],
+   "expect": "fail",
+   "files": {
+    "m.sql": "CREATE INDEX i ON t (a);\n"
+   },
+   "copy": [
+    ".squawk.toml"
+   ]
+  },
+  {
+   "id": "squawk-good",
+   "tool": "squawk",
+   "cmd": [
+    "squawk",
+    "m.sql"
+   ],
+   "expect": "pass",
+   "files": {
+    "m.sql": "SET lock_timeout = '2s';\nSET statement_timeout = '15min';\nCREATE INDEX CONCURRENTLY IF NOT EXISTS i ON t (a);\n"
+   },
+   "copy": [
+    ".squawk.toml"
+   ]
+  },
+  {
+   "id": "lizard-bad",
+   "tool": "lizard",
+   "cmd": [
+    "lizard",
+    "-C",
+    "15",
+    "-w",
+    "."
+   ],
+   "expect": "fail",
+   "files": {
+    "a.py": "def f(x):\n    if x == 0:\n        return 0\n    if x == 1:\n        return 1\n    if x == 2:\n        return 2\n    if x == 3:\n        return 3\n    if x == 4:\n        return 4\n    if x == 5:\n        return 5\n    if x == 6:\n        return 6\n    if x == 7:\n        return 7\n    if x == 8:\n        return 8\n    if x == 9:\n        return 9\n    if x == 10:\n        return 10\n    if x == 11:\n        return 11\n    if x == 12:\n        return 12\n    if x == 13:\n        return 13\n    if x == 14:\n        return 14\n    if x == 15:\n        return 15\n    if x == 16:\n        return 16\n    if x == 17:\n        return 17\n    if x == 18:\n        return 18\n    if x == 19:\n        return 19\n    return 0\n"
+   }
+  },
+  {
+   "id": "lizard-good",
+   "tool": "lizard",
+   "cmd": [
+    "lizard",
+    "-C",
+    "15",
+    "-w",
+    "."
+   ],
+   "expect": "pass",
+   "files": {
+    "a.py": "def f(x):\n    return x + 1\n"
+   }
+  },
+  {
+   "id": "deptry-bad",
+   "tool": "deptry",
+   "cmd": [
+    "deptry",
+    "."
+   ],
+   "expect": "fail",
+   "files": {
+    "pyproject.toml": "[project]\nname=\"d\"\nversion=\"0.1.0\"\ndependencies=[\"requests\"]\n",
+    "a.py": "print('hi')\n"
+   }
+  },
+  {
+   "id": "reuse-bad",
+   "tool": "reuse",
+   "cmd": [
+    "reuse",
+    "lint"
+   ],
+   "expect": "fail",
+   "files": {
+    "a.py": "print('hi')\n"
+   },
+   "setup": [
+    [
+     "git",
+     "init",
+     "-q"
+    ]
+   ]
+  },
+  {
+   "id": "prettier-bad",
+   "tool": "prettier",
+   "cmd": [
+    "prettier",
+    "--check",
+    "."
+   ],
+   "expect": "fail",
+   "files": {
+    "a.js": "const a=1\n"
+   },
+   "copy": [
+    ".prettierrc.json"
+   ]
+  },
+  {
+   "id": "prettier-good",
+   "tool": "prettier",
+   "cmd": [
+    "prettier",
+    "--check",
+    "."
+   ],
+   "expect": "pass",
+   "files": {
+    "a.js": "const a = 1;\n"
+   },
+   "copy": [
+    ".prettierrc.json"
+   ]
+  },
+  {
+   "id": "redocly-good",
+   "tool": "redocly",
+   "cmd": [
+    "redocly",
+    "lint",
+    "openapi.yaml"
+   ],
+   "expect": "pass",
+   "files": {},
+   "copy": [
+    "openapi.yaml",
+    "redocly.yaml"
+   ]
+  },
+  {
+   "id": "redocly-bad",
+   "tool": "redocly",
+   "cmd": [
+    "redocly",
+    "lint",
+    "openapi.yaml"
+   ],
+   "expect": "fail",
+   "files": {
+    "openapi.yaml": "openapi: 3.1.0\ninfo: {title: x, version: '1'}\npaths:\n  /a:\n    get:\n      responses:\n        '200': {description: ok}\n"
+   },
+   "copy": [
+    "redocly.yaml"
+   ]
+  },
+  {
+   "id": "html-validate-bad",
+   "tool": "html-validate",
+   "cmd": [
+    "html-validate",
+    "a.html"
+   ],
+   "expect": "fail",
+   "files": {
+    "a.html": "<div><p></div>\n"
+   }
+  },
+  {
+   "id": "html-validate-good",
+   "tool": "html-validate",
+   "cmd": [
+    "html-validate",
+    "a.html"
+   ],
+   "expect": "pass",
+   "files": {
+    "a.html": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<title>t</title>\n</head>\n<body>\n<p>x</p>\n</body>\n</html>\n"
+   }
+  },
+  {
+   "id": "kubeconform-bad",
+   "tool": "kubeconform",
+   "cmd": [
+    "kubeconform",
+    "-strict",
+    "-ignore-missing-schemas",
+    "-summary",
+    "k8s/"
+   ],
+   "expect": "fail",
+   "files": {
+    "k8s/d.yaml": "apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: web\nspec:\n  replicas: \"three\"\n  selector:\n    matchLabels:\n      app: web\n  template:\n    metadata:\n      labels:\n        app: web\n    spec:\n      containers:\n        - name: web\n          image: nginx:1.27\n"
+   }
+  },
+  {
+   "id": "kubeconform-good",
+   "tool": "kubeconform",
+   "cmd": [
+    "kubeconform",
+    "-strict",
+    "-ignore-missing-schemas",
+    "-summary",
+    "k8s/"
+   ],
+   "expect": "pass",
+   "files": {
+    "k8s/d.yaml": "apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: web\nspec:\n  replicas: 1\n  selector:\n    matchLabels:\n      app: web\n  template:\n    metadata:\n      labels:\n        app: web\n    spec:\n      containers:\n        - name: web\n          image: nginx:1.27\n"
+   }
+  },
+  {
+   "id": "kube-linter-bad",
+   "tool": "kube-linter",
+   "cmd": [
+    "kube-linter",
+    "lint",
+    "k8s/"
+   ],
+   "expect": "fail",
+   "files": {
+    "k8s/d.yaml": "apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: web\nspec:\n  replicas: 1\n  selector:\n    matchLabels:\n      app: web\n  template:\n    metadata:\n      labels:\n        app: web\n    spec:\n      containers:\n        - name: web\n          image: nginx:latest\n"
+   }
+  },
+  {
+   "id": "conftest-bad",
+   "tool": "conftest",
+   "cmd": [
+    "conftest",
+    "test",
+    "k8s/",
+    "--all-namespaces"
+   ],
+   "expect": "fail",
+   "files": {
+    "k8s/d.yaml": "apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: web\nspec:\n  replicas: 1\n  selector:\n    matchLabels:\n      app: web\n  template:\n    metadata:\n      labels:\n        app: web\n    spec:\n      containers:\n        - name: web\n          image: nginx:1.27\n"
+   },
+   "copy": [
+    "policy.rego"
+   ],
+   "copy_as": {
+    "policy.rego": "policy/policy.rego"
+   }
+  },
+  {
+   "id": "conftest-good",
+   "tool": "conftest",
+   "cmd": [
+    "conftest",
+    "test",
+    "k8s/",
+    "--all-namespaces"
+   ],
+   "expect": "pass",
+   "files": {
+    "k8s/d.yaml": "apiVersion: apps/v1\nkind: Deployment\nmetadata:\n  name: web\nspec:\n  replicas: 1\n  selector:\n    matchLabels:\n      app: web\n  template:\n    metadata:\n      labels:\n        app: web\n    spec:\n      containers:\n        - name: web\n          image: nginx@sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n"
+   },
+   "copy": [
+    "policy.rego"
+   ],
+   "copy_as": {
+    "policy.rego": "policy/policy.rego"
+   }
+  },
+  {
+   "id": "pinact-bad",
+   "tool": "pinact",
+   "cmd": [
+    "pinact",
+    "run",
+    "--check"
+   ],
+   "expect": "fail",
+   "files": {
+    ".github/workflows/a.yml": "on: push\npermissions:\n  contents: read\njobs:\n  j:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v4\n"
+   },
+   "setup": [
+    [
+     "git",
+     "init",
+     "-q"
+    ]
+   ]
+  },
+  {
+   "id": "ghalint-bad",
+   "tool": "ghalint",
+   "cmd": [
+    "ghalint",
+    "run"
+   ],
+   "expect": "fail",
+   "files": {
+    ".github/workflows/a.yml": "on: push\njobs:\n  j:\n    runs-on: ubuntu-latest\n    steps:\n      - run: echo hi\n"
+   },
+   "setup": [
+    [
+     "git",
+     "init",
+     "-q"
+    ]
+   ]
+  }
+ ]
+}

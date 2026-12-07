@@ -1,0 +1,1135 @@
+{
+  "schema": 2,
+  "note": "Fixed, allowlisted commands only. run_gate.py never executes commands read from the scanned repository. 'script' gates are this skill's own scripts; 'cmd' gates need the tool on PATH; 'manual' gates are project-specific. Gates marked project_code execute the project's own code (tests, plugins, build scripts) and run only with --allow-project-code.",
+  "common": [
+    {
+      "id": "safety-scan",
+      "script": [
+        "verify_agent_safety.py",
+        "--scan",
+        "{path}"
+      ],
+      "required": true
+    },
+    {
+      "id": "ci-pins",
+      "script": [
+        "check_pins.py",
+        "{path}"
+      ],
+      "required": true
+    },
+    {
+      "id": "secrets",
+      "tool": "gitleaks",
+      "cmd": [
+        "gitleaks",
+        "dir",
+        "--redact",
+        "--no-banner",
+        "{path}"
+      ],
+      "required": true
+    },
+    {
+      "id": "secrets-deep",
+      "tool": "trufflehog",
+      "cmd": [
+        "trufflehog",
+        "filesystem",
+        "{path}",
+        "--no-update",
+        "--fail"
+      ],
+      "required": false,
+      "note": "verifies live credentials; needs network"
+    },
+    {
+      "id": "deps-vuln",
+      "tool": "osv-scanner",
+      "cmd": [
+        "osv-scanner",
+        "scan",
+        "source",
+        "-r",
+        "{path}"
+      ],
+      "required": true
+    },
+    {
+      "id": "fs-scan",
+      "tool": "trivy",
+      "cmd": [
+        "trivy",
+        "fs",
+        "--scanners",
+        "vuln,secret,misconfig",
+        "--severity",
+        "HIGH,CRITICAL",
+        "--exit-code",
+        "1",
+        "{path}"
+      ],
+      "required": false,
+      "note": "pin binary and verify checksum; see incident watchlist"
+    },
+    {
+      "id": "sbom",
+      "tool": "syft",
+      "cmd": [
+        "syft",
+        "dir:{path}",
+        "-o",
+        "cyclonedx-json=sbom.cdx.json"
+      ],
+      "required": false,
+      "note": "writes sbom.cdx.json (Stage 5 SBOM)"
+    },
+    {
+      "id": "vuln-sbom",
+      "tool": "grype",
+      "cmd": [
+        "grype",
+        "dir:{path}",
+        "--fail-on",
+        "high"
+      ],
+      "required": false
+    },
+    {
+      "id": "sast",
+      "tool": "semgrep",
+      "cmd": [
+        "semgrep",
+        "scan",
+        "--config",
+        "p/ci",
+        "--metrics=off",
+        "--error",
+        "{path}"
+      ],
+      "required": false,
+      "note": "downloads rules; needs network"
+    },
+    {
+      "id": "workflow-lint",
+      "tool": "actionlint",
+      "cmd": [
+        "actionlint"
+      ],
+      "when_any": [
+        ".github/workflows"
+      ],
+      "required": false
+    },
+    {
+      "id": "workflow-security",
+      "tool": "zizmor",
+      "cmd": [
+        "zizmor",
+        "--persona=pedantic",
+        "{path}"
+      ],
+      "when_any": [
+        ".github/workflows"
+      ],
+      "required": false
+    },
+    {
+      "id": "spell",
+      "tool": "typos",
+      "cmd": [
+        "typos"
+      ],
+      "required": false
+    },
+    {
+      "id": "shell-lint",
+      "tool": "shellcheck",
+      "cmd": [
+        "shellcheck",
+        "{files:*.sh}"
+      ],
+      "required": false
+    },
+    {
+      "id": "docs-md",
+      "tool": "markdownlint-cli2",
+      "cmd": [
+        "markdownlint-cli2",
+        "**/*.md"
+      ],
+      "when_any": [
+        "*.md"
+      ],
+      "required": false
+    },
+    {
+      "id": "docs-links",
+      "tool": "lychee",
+      "cmd": [
+        "lychee",
+        "--no-progress",
+        "--offline",
+        "**/*.md"
+      ],
+      "when_any": [
+        "*.md"
+      ],
+      "required": false,
+      "note": "--offline checks relative links only; drop it in scheduled CI"
+    },
+    {
+      "id": "docs-prose",
+      "tool": "vale",
+      "cmd": [
+        "vale",
+        "."
+      ],
+      "when_any": [
+        ".vale.ini"
+      ],
+      "required": false
+    },
+    {
+      "id": "hooks-valid",
+      "tool": "lefthook",
+      "cmd": [
+        "lefthook",
+        "validate"
+      ],
+      "when_any": [
+        "lefthook.yml"
+      ],
+      "required": false
+    },
+    {
+      "id": "format-lint-types",
+      "manual": "Run the project's formatter, linter and type checker",
+      "required": true
+    },
+    {
+      "id": "tests",
+      "manual": "Run the project's unit and integration tests; paste the summary line as evidence",
+      "required": true
+    },
+    {
+      "id": "yaml-lint",
+      "tool": "yamllint",
+      "cmd": [
+        "yamllint",
+        "-d",
+        "relaxed",
+        "."
+      ],
+      "when_any": [
+        "*.yml",
+        "*.yaml"
+      ],
+      "required": false
+    },
+    {
+      "id": "spell-code",
+      "tool": "codespell",
+      "cmd": [
+        "codespell"
+      ],
+      "required": false
+    },
+    {
+      "id": "license-reuse",
+      "tool": "reuse",
+      "cmd": [
+        "reuse",
+        "lint"
+      ],
+      "when_any": [
+        ".reuse",
+        "LICENSES"
+      ],
+      "required": false
+    },
+    {
+      "id": "complexity",
+      "tool": "lizard",
+      "cmd": [
+        "lizard",
+        "-C",
+        "15",
+        "-w",
+        "{path}"
+      ],
+      "required": false,
+      "note": "fails when a function exceeds cyclomatic complexity 15"
+    },
+    {
+      "id": "commit-lint",
+      "tool": "commitlint",
+      "cmd": [
+        "commitlint",
+        "--last"
+      ],
+      "when_any": [
+        "commitlint.config.*"
+      ],
+      "required": false,
+      "project_code": true,
+      "note": "loads the JS config"
+    },
+    {
+      "id": "hooks-precommit",
+      "tool": "pre-commit",
+      "cmd": [
+        "pre-commit",
+        "run",
+        "--all-files"
+      ],
+      "when_any": [
+        ".pre-commit-config.yaml"
+      ],
+      "required": false,
+      "project_code": true,
+      "note": "runs the hooks defined in the repository"
+    },
+    {
+      "id": "pins-pinact",
+      "tool": "pinact",
+      "cmd": [
+        "pinact",
+        "run",
+        "--check"
+      ],
+      "when_any": [
+        ".github/workflows"
+      ],
+      "required": false
+    },
+    {
+      "id": "ci-ghalint",
+      "tool": "ghalint",
+      "cmd": [
+        "ghalint",
+        "run"
+      ],
+      "when_any": [
+        ".github/workflows"
+      ],
+      "required": false
+    },
+    {
+      "id": "js-eslint",
+      "tool": "eslint",
+      "cmd": [
+        "eslint",
+        "."
+      ],
+      "when_any": [
+        "eslint.config.*"
+      ],
+      "required": false,
+      "project_code": true,
+      "note": "loads the JS config and plugins"
+    },
+    {
+      "id": "js-prettier",
+      "tool": "prettier",
+      "cmd": [
+        "prettier",
+        "--check",
+        "."
+      ],
+      "when_any": [
+        ".prettierrc*",
+        "prettier.config.*"
+      ],
+      "required": false,
+      "project_code": true
+    }
+  ],
+  "archetypes": {
+    "web-api": [
+      {
+        "id": "js-lint",
+        "tool": "biome",
+        "cmd": [
+          "biome",
+          "ci",
+          "."
+        ],
+        "when_any": [
+          "biome.json",
+          "biome.jsonc"
+        ],
+        "required": true
+      },
+      {
+        "id": "dead-code",
+        "tool": "knip",
+        "cmd": [
+          "knip"
+        ],
+        "when_any": [
+          "package.json"
+        ],
+        "required": false,
+        "project_code": true,
+        "note": "loads project config"
+      },
+      {
+        "id": "unit-js",
+        "tool": "vitest",
+        "cmd": [
+          "vitest",
+          "run"
+        ],
+        "when_any": [
+          "vitest.config.*",
+          "vite.config.*"
+        ],
+        "required": false,
+        "project_code": true
+      },
+      {
+        "id": "py-lint",
+        "tool": "ruff",
+        "cmd": [
+          "ruff",
+          "check",
+          "."
+        ],
+        "when_any": [
+          "pyproject.toml",
+          "ruff.toml"
+        ],
+        "required": true
+      },
+      {
+        "id": "py-format",
+        "tool": "ruff",
+        "cmd": [
+          "ruff",
+          "format",
+          "--check",
+          "."
+        ],
+        "when_any": [
+          "pyproject.toml",
+          "ruff.toml"
+        ],
+        "required": false
+      },
+      {
+        "id": "py-types",
+        "tool": "mypy",
+        "cmd": [
+          "mypy",
+          "--strict",
+          "."
+        ],
+        "when_any": [
+          "mypy.ini",
+          "pyproject.toml"
+        ],
+        "required": false,
+        "project_code": true,
+        "note": "imports plugins"
+      },
+      {
+        "id": "py-sast",
+        "tool": "bandit",
+        "cmd": [
+          "bandit",
+          "-r",
+          ".",
+          "-q",
+          "-x",
+          "./tests,./.venv"
+        ],
+        "when_any": [
+          "pyproject.toml",
+          "requirements.txt"
+        ],
+        "required": false
+      },
+      {
+        "id": "py-arch",
+        "tool": "lint-imports",
+        "cmd": [
+          "lint-imports"
+        ],
+        "when_any": [
+          ".importlinter"
+        ],
+        "required": false,
+        "project_code": true
+      },
+      {
+        "id": "py-audit",
+        "tool": "pip-audit",
+        "cmd": [
+          "pip-audit",
+          "-r",
+          "requirements.txt",
+          "--no-deps",
+          "--disable-pip"
+        ],
+        "when_any": [
+          "requirements.txt"
+        ],
+        "required": false,
+        "note": "needs fully pinned requirements (uv export / pip-compile); audits the file, never the environment; needs network"
+      },
+      {
+        "id": "py-audit-project",
+        "tool": "pip-audit",
+        "cmd": [
+          "pip-audit",
+          "{path}"
+        ],
+        "when_any": [
+          "pyproject.toml"
+        ],
+        "required": false,
+        "project_code": true,
+        "note": "builds the project to resolve dependencies; needs network"
+      },
+      {
+        "id": "py-dead",
+        "tool": "vulture",
+        "cmd": [
+          "vulture",
+          ".",
+          "--min-confidence",
+          "80"
+        ],
+        "when_any": [
+          "pyproject.toml"
+        ],
+        "required": false
+      },
+      {
+        "id": "unit-py",
+        "tool": "pytest",
+        "cmd": [
+          "pytest",
+          "-q"
+        ],
+        "when_any": [
+          "pytest.ini",
+          "pyproject.toml"
+        ],
+        "required": false,
+        "project_code": true
+      },
+      {
+        "id": "go-lint",
+        "tool": "golangci-lint",
+        "cmd": [
+          "golangci-lint",
+          "run"
+        ],
+        "when_any": [
+          "go.mod"
+        ],
+        "required": true,
+        "project_code": true
+      },
+      {
+        "id": "go-vuln",
+        "tool": "govulncheck",
+        "cmd": [
+          "govulncheck",
+          "./..."
+        ],
+        "when_any": [
+          "go.mod"
+        ],
+        "required": true
+      },
+      {
+        "id": "unit-go",
+        "tool": "go",
+        "cmd": [
+          "go",
+          "test",
+          "-race",
+          "./..."
+        ],
+        "when_any": [
+          "go.mod"
+        ],
+        "required": false,
+        "project_code": true
+      },
+      {
+        "id": "migrations",
+        "script": [
+          "lint_migration.py",
+          "{path}"
+        ],
+        "when_any": [
+          "*.sql"
+        ],
+        "required": true
+      },
+      {
+        "id": "openapi-lint",
+        "tool": "spectral",
+        "cmd": [
+          "spectral",
+          "lint",
+          "{files:openapi*.y*ml}"
+        ],
+        "when_any": [
+          "openapi*.y*ml"
+        ],
+        "required": true
+      },
+      {
+        "id": "proto-lint",
+        "tool": "buf",
+        "cmd": [
+          "buf",
+          "lint"
+        ],
+        "when_any": [
+          "buf.yaml"
+        ],
+        "required": false
+      },
+      {
+        "id": "e2e",
+        "manual": "Playwright E2E for critical flows (templates/tools/a11y.spec.ts for axe checks); k6 smoke (k6-smoke.js)",
+        "required": true
+      },
+      {
+        "id": "api-contract",
+        "manual": "oasdiff breaking base.yaml openapi.yaml --fail-on ERR; pact verification on the provider",
+        "required": false
+      },
+      {
+        "id": "migrations-squawk",
+        "tool": "squawk",
+        "cmd": [
+          "squawk",
+          "{files:*.sql}"
+        ],
+        "when_any": [
+          "*.sql"
+        ],
+        "required": false
+      },
+      {
+        "id": "py-deps",
+        "tool": "deptry",
+        "cmd": [
+          "deptry",
+          "."
+        ],
+        "when_any": [
+          "pyproject.toml"
+        ],
+        "required": false
+      },
+      {
+        "id": "go-sec",
+        "tool": "gosec",
+        "cmd": [
+          "gosec",
+          "./..."
+        ],
+        "when_any": [
+          "go.mod"
+        ],
+        "required": false,
+        "project_code": true
+      },
+      {
+        "id": "api-redocly",
+        "tool": "redocly",
+        "cmd": [
+          "redocly",
+          "lint",
+          "{files:openapi*.y*ml}"
+        ],
+        "when_any": [
+          "openapi*.y*ml"
+        ],
+        "required": false
+      },
+      {
+        "id": "html-lint",
+        "tool": "html-validate",
+        "cmd": [
+          "html-validate",
+          "{files:*.html}"
+        ],
+        "when_any": [
+          "*.html"
+        ],
+        "required": false
+      }
+    ],
+    "library": [
+      {
+        "id": "rust-lint",
+        "tool": "cargo",
+        "cmd": [
+          "cargo",
+          "clippy",
+          "--all-targets",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "when_any": [
+          "Cargo.toml"
+        ],
+        "required": false,
+        "project_code": true
+      },
+      {
+        "id": "rust-deny",
+        "tool": "cargo-deny",
+        "cmd": [
+          "cargo",
+          "deny",
+          "check"
+        ],
+        "when_any": [
+          "Cargo.toml"
+        ],
+        "required": true
+      },
+      {
+        "id": "rust-audit",
+        "tool": "cargo-audit",
+        "cmd": [
+          "cargo",
+          "audit"
+        ],
+        "when_any": [
+          "Cargo.lock"
+        ],
+        "required": false
+      },
+      {
+        "id": "unit-rust",
+        "tool": "cargo-nextest",
+        "cmd": [
+          "cargo",
+          "nextest",
+          "run"
+        ],
+        "when_any": [
+          "Cargo.toml"
+        ],
+        "required": false,
+        "project_code": true
+      },
+      {
+        "id": "architecture-contracts",
+        "manual": "import-linter / ArchUnit contracts; public API docs build; changeset or release-please check",
+        "required": true
+      }
+    ],
+    "cli": [
+      {
+        "id": "rust-lint",
+        "tool": "cargo",
+        "cmd": [
+          "cargo",
+          "clippy",
+          "--all-targets",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "when_any": [
+          "Cargo.toml"
+        ],
+        "required": false,
+        "project_code": true
+      },
+      {
+        "id": "go-vuln",
+        "tool": "govulncheck",
+        "cmd": [
+          "govulncheck",
+          "./..."
+        ],
+        "when_any": [
+          "go.mod"
+        ],
+        "required": false
+      },
+      {
+        "id": "release-dry-run",
+        "tool": "goreleaser",
+        "cmd": [
+          "goreleaser",
+          "check"
+        ],
+        "when_any": [
+          ".goreleaser.yaml",
+          ".goreleaser.yml"
+        ],
+        "required": false
+      },
+      {
+        "id": "cross-platform",
+        "manual": "Run the suite on Linux, macOS and Windows; dist plan / goreleaser snapshot",
+        "required": true
+      }
+    ],
+    "data-ml": [
+      {
+        "id": "sql-lint",
+        "tool": "sqlfluff",
+        "cmd": [
+          "sqlfluff",
+          "lint",
+          "."
+        ],
+        "when_any": [
+          ".sqlfluff",
+          "dbt_project.yml"
+        ],
+        "required": true
+      },
+      {
+        "id": "dvc-status",
+        "tool": "dvc",
+        "cmd": [
+          "dvc",
+          "status"
+        ],
+        "when_any": [
+          "dvc.yaml"
+        ],
+        "required": false
+      },
+      {
+        "id": "data-gates",
+        "manual": "dbt build --select state:modified+; Great Expectations suites; MLflow run recorded; serving canary (KServe)",
+        "required": true
+      }
+    ],
+    "infrastructure": [
+      {
+        "id": "tofu-validate",
+        "tool": "tofu",
+        "cmd": [
+          "tofu",
+          "validate"
+        ],
+        "when_any": [
+          "*.tf"
+        ],
+        "required": true
+      },
+      {
+        "id": "tflint",
+        "tool": "tflint",
+        "cmd": [
+          "tflint"
+        ],
+        "when_any": [
+          "*.tf"
+        ],
+        "required": true
+      },
+      {
+        "id": "checkov",
+        "tool": "checkov",
+        "cmd": [
+          "checkov",
+          "-d",
+          "{path}",
+          "--quiet",
+          "--skip-download"
+        ],
+        "required": true
+      },
+      {
+        "id": "trivy-config",
+        "tool": "trivy",
+        "cmd": [
+          "trivy",
+          "config",
+          "--severity",
+          "HIGH,CRITICAL",
+          "--exit-code",
+          "1",
+          "{path}"
+        ],
+        "required": false
+      },
+      {
+        "id": "hadolint",
+        "tool": "hadolint",
+        "cmd": [
+          "hadolint",
+          "{files:Dockerfile*}"
+        ],
+        "required": false
+      },
+      {
+        "id": "helm-lint",
+        "tool": "helm",
+        "cmd": [
+          "helm",
+          "lint",
+          "{path}"
+        ],
+        "when_any": [
+          "Chart.yaml"
+        ],
+        "required": true
+      },
+      {
+        "id": "policy",
+        "manual": "kyverno apply / opa eval policies from templates/tools against rendered manifests; GitOps diff (argocd app diff, flux diff)",
+        "required": true
+      },
+      {
+        "id": "no-prod-apply",
+        "manual": "Agents run plan/preview only; apply to production is Tier 5, human-only",
+        "required": true
+      },
+      {
+        "id": "k8s-schema",
+        "tool": "kubeconform",
+        "cmd": [
+          "kubeconform",
+          "-strict",
+          "-ignore-missing-schemas",
+          "-summary",
+          "{path}"
+        ],
+        "when_any": [
+          "k8s",
+          "manifests",
+          "kustomization.yaml",
+          "Chart.yaml"
+        ],
+        "required": false
+      },
+      {
+        "id": "k8s-lint",
+        "tool": "kube-linter",
+        "cmd": [
+          "kube-linter",
+          "lint",
+          "{path}"
+        ],
+        "when_any": [
+          "k8s",
+          "manifests",
+          "Chart.yaml"
+        ],
+        "required": false
+      },
+      {
+        "id": "policy-conftest",
+        "tool": "conftest",
+        "cmd": [
+          "conftest",
+          "test",
+          "{path}",
+          "--all-namespaces"
+        ],
+        "when_any": [
+          "policy"
+        ],
+        "required": false
+      },
+      {
+        "id": "ansible-lint",
+        "tool": "ansible-lint",
+        "cmd": [
+          "ansible-lint"
+        ],
+        "when_any": [
+          "ansible.cfg",
+          "playbook.yml",
+          "playbooks"
+        ],
+        "required": false,
+        "project_code": true
+      }
+    ],
+    "mobile-desktop": [
+      {
+        "id": "ui-flows",
+        "manual": "maestro test flows/ (templates/tools/maestro-flow.yaml); signing keys only in CI secrets; fastlane lanes in CI",
+        "required": true
+      },
+      {
+        "id": "kt-lint",
+        "tool": "ktlint",
+        "cmd": [
+          "ktlint"
+        ],
+        "when_any": [
+          "*.kt"
+        ],
+        "required": false
+      },
+      {
+        "id": "swift-lint",
+        "tool": "swiftlint",
+        "cmd": [
+          "swiftlint",
+          "lint",
+          "--strict"
+        ],
+        "when_any": [
+          "*.swift"
+        ],
+        "required": false
+      }
+    ],
+    "smart-contract": [
+      {
+        "id": "forge-fmt",
+        "tool": "forge",
+        "cmd": [
+          "forge",
+          "fmt",
+          "--check"
+        ],
+        "when_any": [
+          "foundry.toml"
+        ],
+        "required": false
+      },
+      {
+        "id": "forge-test",
+        "tool": "forge",
+        "cmd": [
+          "forge",
+          "test"
+        ],
+        "when_any": [
+          "foundry.toml"
+        ],
+        "required": true,
+        "project_code": true
+      },
+      {
+        "id": "slither",
+        "tool": "slither",
+        "cmd": [
+          "slither",
+          "{path}"
+        ],
+        "required": true,
+        "project_code": true
+      },
+      {
+        "id": "aderyn",
+        "tool": "aderyn",
+        "cmd": [
+          "aderyn",
+          "{path}"
+        ],
+        "required": false
+      },
+      {
+        "id": "fuzz",
+        "manual": "echidna invariants (property tests); independent audit before mainnet",
+        "required": true
+      },
+      {
+        "id": "sol-lint",
+        "tool": "solhint",
+        "cmd": [
+          "solhint",
+          "{files:*.sol}"
+        ],
+        "when_any": [
+          "*.sol"
+        ],
+        "required": false
+      }
+    ],
+    "systems-embedded": [
+      {
+        "id": "cppcheck",
+        "tool": "cppcheck",
+        "cmd": [
+          "cppcheck",
+          "--error-exitcode=1",
+          "--enable=warning,performance,portability",
+          "-q",
+          "{path}"
+        ],
+        "required": true
+      },
+      {
+        "id": "clang-format",
+        "tool": "clang-format",
+        "cmd": [
+          "clang-format",
+          "--dry-run",
+          "--Werror",
+          "{files:*.c}"
+        ],
+        "required": false
+      },
+      {
+        "id": "host-tests",
+        "manual": "Ceedling + Unity + CMock host HAL tests; ELF size budget; Renode smoke test (renode-test)",
+        "required": true
+      }
+    ],
+    "ai-agent": [
+      {
+        "id": "canaries",
+        "script": [
+          "verify_agent_safety.py",
+          "--selftest"
+        ],
+        "required": true
+      },
+      {
+        "id": "evals",
+        "manual": "promptfoo eval (templates/tools/promptfooconfig.yaml) or deepeval test run; token and cost budgets; least-privilege tool review; MCP pinning (.mcp.json.example)",
+        "required": true
+      }
+    ],
+    "docs": [
+      {
+        "id": "docs-check",
+        "script": [
+          "check_docs.py",
+          "{path}"
+        ],
+        "required": false
+      },
+      {
+        "id": "docs-mkdocs",
+        "tool": "mkdocs",
+        "cmd": [
+          "mkdocs",
+          "build",
+          "--strict"
+        ],
+        "when_any": [
+          "mkdocs.yml"
+        ],
+        "required": false,
+        "project_code": true,
+        "note": "loads plugins"
+      }
+    ],
+    "monorepo": [
+      {
+        "id": "affected-only",
+        "manual": "Run gates per affected package; union of profiles, strictest wins (08)",
+        "required": true
+      }
+    ]
+  }
+}

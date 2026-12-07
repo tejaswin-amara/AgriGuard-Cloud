@@ -1,0 +1,206 @@
+{
+ "note": "Tools whose catalog commands and config templates passed scripts/smoke_tools.py (good fixtures pass, bad fixtures fail).",
+ "schema": 1,
+ "tools": {
+  "actionlint": {
+   "cases": 2,
+   "verified_at": "2026-11-11",
+   "version": "1.7.12"
+  },
+  "bandit": {
+   "cases": 2,
+   "verified_at": "2026-11-11",
+   "version": "bandit 1.8.6"
+  },
+  "biome": {
+   "cases": 2,
+   "verified_at": "2026-11-11",
+   "version": "Version: 2.6.5"
+  },
+  "buf": {
+   "cases": 2,
+   "verified_at": "2026-11-11",
+   "version": "1.75.0"
+  },
+  "checkov": {
+   "cases": 1,
+   "verified_at": "2026-11-11",
+   "version": "3.4.3"
+  },
+  "codespell": {
+   "cases": 2,
+   "verified_at": "2026-11-11",
+   "version": "2.4.3"
+  },
+  "conftest": {
+   "cases": 2,
+   "verified_at": "2026-11-11",
+   "version": "Conftest: 0.71.1"
+  },
+  "cspell": {
+   "cases": 1,
+   "verified_at": "2026-11-11",
+   "version": "10.4.0"
+  },
+  "deptry": {
+   "cases": 1,
+   "verified_at": "2026-11-11",
+   "version": "deptry 0.23.1"
+  },
+  "ghalint": {
+   "cases": 1,
+   "verified_at": "2026-11-11",
+   "version": "ghalint version 1.6.0"
+  },
+  "git-cliff": {
+   "cases": 1,
+   "verified_at": "2026-11-11",
+   "version": "git-cliff 2.14.2"
+  },
+  "gitleaks": {
+   "cases": 2,
+   "verified_at": "2026-11-11",
+   "version": "gitleaks version 8.30.1"
+  },
+  "hadolint": {
+   "cases": 2,
+   "verified_at": "2026-11-11",
+   "version": "Haskell Dockerfile Linter 2.15.1"
+  },
+  "html-validate": {
+   "cases": 2,
+   "verified_at": "2026-11-11",
+   "version": "html-validate-11.21.0"
+  },
+  "k6": {
+   "cases": 1,
+   "verified_at": "2026-11-11",
+   "version": "k6 v2.3.0 (commit/e088784614, go1.26.8, linux/amd64)"
+  },
+  "kube-linter": {
+   "cases": 1,
+   "verified_at": "2026-11-11",
+   "version": "0.8.3"
+  },
+  "kubeconform": {
+   "cases": 2,
+   "verified_at": "2026-11-11",
+   "version": "?"
+  },
+  "lizard": {
+   "cases": 2,
+   "verified_at": "2026-11-11",
+   "version": "1.26.0"
+  },
+  "lychee": {
+   "cases": 2,
+   "verified_at": "2026-11-11",
+   "version": "lychee 0.24.2"
+  },
+  "markdownlint-cli2": {
+   "cases": 2,
+   "verified_at": "2026-11-11",
+   "version": "markdownlint-cli2 v0.23.2 (markdownlint v0.41.1)"
+  },
+  "mypy": {
+   "cases": 2,
+   "verified_at": "2026-11-11",
+   "version": "mypy 1.19.1 (compiled: yes)"
+  },
+  "opa": {
+   "cases": 2,
+   "verified_at": "2026-11-11",
+   "version": "Version: 1.22.2"
+  },
+  "pinact": {
+   "cases": 1,
+   "verified_at": "2026-11-11",
+   "version": "pinact version 5.0.2"
+  },
+  "pip-audit": {
+   "cases": 1,
+   "verified_at": "2026-11-11",
+   "version": "pip-audit 2.9.0"
+  },
+  "prettier": {
+   "cases": 2,
+   "verified_at": "2026-11-11",
+   "version": "3.9.10"
+  },
+  "pytest": {
+   "cases": 1,
+   "verified_at": "2026-11-11",
+   "version": "pytest 8.4.2"
+  },
+  "redocly": {
+   "cases": 2,
+   "verified_at": "2026-11-11",
+   "version": "2.77.0"
+  },
+  "reuse": {
+   "cases": 1,
+   "verified_at": "2026-11-11",
+   "version": "reuse, version 5.1.1"
+  },
+  "ruff": {
+   "cases": 3,
+   "verified_at": "2026-11-11",
+   "version": "ruff 0.17.4"
+  },
+  "shellcheck": {
+   "cases": 2,
+   "verified_at": "2026-11-11",
+   "version": "ShellCheck - shell script analysis tool"
+  },
+  "sloth": {
+   "cases": 1,
+   "verified_at": "2026-11-11",
+   "version": "v0.16.02026/11/11 03:42:51 INFO: metrics: disable exposing P"
+  },
+  "spectral": {
+   "cases": 2,
+   "verified_at": "2026-11-11",
+   "version": "6.17.1"
+  },
+  "sqlfluff": {
+   "cases": 2,
+   "verified_at": "2026-11-11",
+   "version": "sqlfluff, version 4.1.0"
+  },
+  "squawk": {
+   "cases": 2,
+   "verified_at": "2026-11-11",
+   "version": "squawk 2.71.0"
+  },
+  "tflint": {
+   "cases": 1,
+   "verified_at": "2026-11-11",
+   "version": "TFLint version 0.65.0"
+  },
+  "typos": {
+   "cases": 2,
+   "verified_at": "2026-11-11",
+   "version": "typos-cli 1.52.0"
+  },
+  "vale": {
+   "cases": 1,
+   "verified_at": "2026-11-11",
+   "version": "vale version 3.26.0"
+  },
+  "vulture": {
+   "cases": 2,
+   "verified_at": "2026-11-11",
+   "version": "vulture 2.16"
+  },
+  "yamllint": {
+   "cases": 2,
+   "verified_at": "2026-11-11",
+   "version": "yamllint 1.37.1"
+  },
+  "zizmor": {
+   "cases": 1,
+   "verified_at": "2026-11-11",
+   "version": "zizmor 1.16.3"
+  }
+ }
+}

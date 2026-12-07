@@ -1,0 +1,11 @@
+# Versions pinned after the 14-day cooldown check. Re-pin with: mise use --pin <tool>@<version>
+[tools]
+python = "3.12"
+node = "22"
+opentofu = "latest"   # pin in Sprint 0: mise use --pin opentofu@<version>
+tflint = "latest"     # pin in Sprint 0
+gitleaks = "latest"   # pin in Sprint 0
+osv-scanner = "latest" # pin in Sprint 0
+
+[tasks.gate]
+run = "python3 skills/pipeline/scripts/run_gate.py . --run --out evidence.md"

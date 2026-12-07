@@ -1,0 +1,24 @@
+version: "prometheus/v1"
+service: "my-service"
+labels:
+  owner: "my-team"
+slos:
+  - name: "requests-availability"
+    objective: 99.9
+    description: "Share of requests that do not fail with 5xx"
+    sli:
+      events:
+        error_query: sum(rate(http_requests_total{job="my-service",code=~"5.."}[{{.window}}]))
+        total_query: sum(rate(http_requests_total{job="my-service"}[{{.window}}]))
+    alerting:
+      name: MyServiceAvailability
+      labels:
+        category: "availability"
+      annotations:
+        runbook: "https://example.invalid/runbooks/my-service-availability"
+      page_alert:
+        labels:
+          severity: page
+      ticket_alert:
+        labels:
+          severity: ticket

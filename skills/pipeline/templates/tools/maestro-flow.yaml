@@ -1,0 +1,6 @@
+appId: com.example.app
+---
+- launchApp
+- assertVisible: "Welcome"
+- tapOn: "Sign in"
+- assertVisible: "Email"

@@ -1,0 +1,10 @@
+# Pin exact versions with: mise use --pin <tool>@<version>   (this template intentionally has none)
+[tools]
+python = "3"
+node = "lts"
+gitleaks = "latest"
+osv-scanner = "latest"
+actionlint = "latest"
+
+[tasks.gate]
+run = "python3 skills/pipeline/scripts/run_gate.py . --run"

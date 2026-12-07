@@ -1,0 +1,39 @@
+name: infra
+on:
+  pull_request:
+    paths: ["infra/**", "**/Dockerfile", ".github/workflows/**"]
+permissions:
+  contents: read
+concurrency:
+  group: infra-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: opentofu/setup-opentofu@a1320f892987e89d278cc92dc5adc984fb93aca4 # v2.0.2
+      - uses: terraform-linters/setup-tflint@6ffdbaa3be476b3431f7275c26966ef32ff60337 # v6.3.2
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: python3 -m pip install checkov==3.4.3
+      - name: Format and validate
+        working-directory: infra/tofu
+        run: |
+          tofu fmt -check -recursive
+          tofu init -backend=false
+          tofu validate
+      - name: Lint
+        working-directory: infra/tofu
+        run: |
+          tflint --init
+          tflint
+      - name: Security scan (offline)
+        run: checkov -d infra/tofu --quiet --skip-download

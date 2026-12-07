@@ -1,0 +1,9 @@
+# Copy to .github/CODEOWNERS and replace the handles. The base repo still has the placeholder @team.
+*                         @tejaswin-amara
+/infra/                   @SAIRAM-HANDLE
+/.github/workflows/       @tejaswin-amara @SAIRAM-HANDLE
+/frontend/                @NAMISH-HANDLE
+/simulator/               @NAMISH-HANDLE
+/loadtest/                @NAMISH-HANDLE
+/backend/app/cloud/       @tejaswin-amara
+/docs/architecture/adr/   @tejaswin-amara @SAIRAM-HANDLE @NAMISH-HANDLE

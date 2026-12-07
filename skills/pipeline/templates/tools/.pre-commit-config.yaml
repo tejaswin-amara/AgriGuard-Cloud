@@ -1,0 +1,19 @@
+repos:
+  - repo: local
+    hooks:
+      - id: pipeline-secrets
+        name: gitleaks (staged)
+        entry: gitleaks git --pre-commit --staged --redact --no-banner
+        language: system
+        pass_filenames: false
+      - id: pipeline-pins
+        name: workflow pins and permissions
+        entry: python3 skills/pipeline/scripts/check_pins.py .
+        language: system
+        files: ^\.github/workflows/
+        pass_filenames: false
+      - id: pipeline-safety
+        name: agent-safety scan
+        entry: python3 skills/pipeline/scripts/verify_agent_safety.py --scan . --fail-on critical
+        language: system
+        pass_filenames: false

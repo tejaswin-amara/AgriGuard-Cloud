@@ -39,3 +39,13 @@ frontend/test-results/
 frontend/playwright-report/
 test-results/
 playwright-report/
+
+# Append to the repo .gitignore
+simulator/devices.json
+infra/tofu/terraform.tfvars
+infra/tofu/.terraform/
+infra/bootstrap/.terraform/
+*.tfstate
+*.tfstate.*
+tfplan
+evidence.md

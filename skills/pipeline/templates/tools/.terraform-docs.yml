@@ -1,0 +1,8 @@
+formatter: markdown table
+sort:
+  enabled: true
+  by: name
+settings:
+  anchor: true
+  default: true
+  required: true

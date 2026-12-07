@@ -1,0 +1,3 @@
+docker_build('app', '.')
+k8s_yaml('k8s/')
+k8s_resource('app', port_forwards=8080)

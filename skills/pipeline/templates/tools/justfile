@@ -1,0 +1,12 @@
+default:
+    @just --list
+
+gate:
+    python3 skills/pipeline/scripts/run_gate.py . --run
+
+test:
+    python3 -m unittest discover -s tests
+
+docs:
+    python3 skills/pipeline/scripts/build_docs.py
+    python3 skills/pipeline/scripts/check_docs.py

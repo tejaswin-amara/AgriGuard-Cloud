@@ -1,0 +1,13 @@
+version: '3'
+tasks:
+  gate:
+    desc: Run every quality gate
+    cmds:
+      - python3 skills/pipeline/scripts/run_gate.py . --run
+  test:
+    cmds:
+      - python3 -m unittest discover -s tests
+  docs:
+    cmds:
+      - python3 skills/pipeline/scripts/build_docs.py
+      - python3 skills/pipeline/scripts/check_docs.py

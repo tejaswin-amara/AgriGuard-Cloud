@@ -1,0 +1,3 @@
+[squawk]
+excluded_rules = []
+pg_version = "16"

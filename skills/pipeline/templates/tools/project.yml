@@ -1,0 +1,14 @@
+:project:
+  :build_root: build
+  :use_mocks: TRUE
+  :test_threads: 1
+:paths:
+  :test:
+    - test/**
+  :source:
+    - src/**
+  :include:
+    - inc/**
+:plugins:
+  :enabled:
+    - stdout_pretty_tests_report

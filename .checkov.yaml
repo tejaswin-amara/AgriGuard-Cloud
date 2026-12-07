@@ -1,0 +1,4 @@
+framework:
+  - all
+quiet: true
+compact: true
