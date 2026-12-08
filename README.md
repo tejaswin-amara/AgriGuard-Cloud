@@ -468,3 +468,9 @@ AgriGuard AI is released under the [MIT License](LICENSE).
 Context-aware agricultural intelligence, built as a transparent prototype.
 
 </div>
+
+---
+
+## ☁️ Cloud monitoring platform (CDIS Project 14)
+
+This repository also contains a cloud-deployable monitoring platform: simulated soil moisture, temperature and humidity readings are ingested, stored in DynamoDB, shown on a Field Monitor dashboard (`/cloud`) and checked by alert rules. The infrastructure (EC2 Auto Scaling, ALB, VPC design, CloudWatch observability) is written in OpenTofu under `infra/`. **All sensor data is simulated.** The infrastructure code has not been validated or applied yet. Start with [`docs/cdis/README.md`](docs/cdis/README.md).

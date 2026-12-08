@@ -3,7 +3,7 @@
 
 Base application context (prototype status, ML and RAG, domain safety rules, known limitations): read [docs/agriguard-base/AGENTS.md](docs/agriguard-base/AGENTS.md) as well. The sections below add the cloud platform and the pipeline rules.
 
-Project: AgriGuard Cloud (CDIS 25CS2206E, Project 14): cloud-based smart agriculture and crop monitoring platform. Stack: Python 3.12 / FastAPI, React + Vite + TypeScript, DynamoDB, Docker, OpenTofu on AWS (EC2 Auto Scaling + ALB + CloudWatch). Archetype: web-api + infrastructure (composite). Base: fork of `tejaswin-amara/AgriGuard-AI`.
+Project: AgriGuard Cloud (CDIS 25CS2206E, Project 14): cloud-based smart agriculture and crop monitoring platform. Stack: Python 3.12 / FastAPI, React + Vite + TypeScript, DynamoDB, Docker, OpenTofu on AWS (EC2 Auto Scaling + ALB + CloudWatch). Archetype: web-api + infrastructure (composite). Built on top of this repository (`tejaswin-amara/agriguard-ai`) on branch `cdis/cloud-platform`; the original application is untouched.
 
 ## Commands
 

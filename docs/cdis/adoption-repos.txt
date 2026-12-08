@@ -1,0 +1,14 @@
+opentofu/opentofu
+boto/boto3
+getmoto/moto
+schemathesis/schemathesis
+locustio/locust
+recharts/recharts
+TanStack/query
+date-fns/date-fns
+openapi-ts/openapi-typescript
+shadcn-ui/ui
+vitest-dev/vitest
+bridgecrewio/checkov
+terraform-linters/tflint
+aws/amazon-cloudwatch-agent

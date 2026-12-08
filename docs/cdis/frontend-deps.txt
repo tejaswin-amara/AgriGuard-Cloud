@@ -1,0 +1,6 @@
+# These are already applied by patches/0001-frontend-fixes.patch (package.json and package-lock.json).
+# Listed for the record; versions are the newest releases at least 14 days old on 2026-11-25.
+runtime: recharts@3.10.1 @tanstack/react-query@5.107.1 date-fns@4.4.0 react-is@19.3.1
+dev:     vitest@5.1.0 @testing-library/react@16.3.3 @testing-library/dom@10.4.2 jsdom@31.0.0 tailwindcss@3.4.19
+note:    installed with --legacy-peer-deps (npm 10 could not resolve the test peer tree); peers are pinned explicitly
+note:    shadcn/ui is copied into the repo, not installed: npx shadcn@latest init (review the diff, then pin what it adds)

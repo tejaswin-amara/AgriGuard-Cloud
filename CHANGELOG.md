@@ -2,6 +2,26 @@
 
 All notable changes to this project are documented here. Commit messages follow Conventional Commits.
 
+## [Unreleased] — Cloud monitoring platform (CDIS Project 14)
+
+### Added
+
+- Cloud monitoring service (`backend/app/cloud`): device-key ingestion, readings, farms and devices, alerts, DynamoDB and in-memory repositories, EMF metrics and JSON logs, generated OpenAPI contract with a drift test.
+- Sensor simulator (`simulator/`), Locust profile (`loadtest/`), slim `backend/Dockerfile.cloud` and `docker-compose.cloud.yml`.
+- Field Monitor dashboard (`frontend/src/cloud`) with tests; nginx `/api` proxy.
+- OpenTofu stack (`infra/`) for EC2 Auto Scaling, ALB, VPC tiers, DynamoDB, ECR, IAM, CloudWatch alarms, SLO burn rates and dashboard; one-time GitHub OIDC roles.
+- Engineering pipeline standard v3.2.0 (`skills/`), Renovate with a 14-day cooldown, SHA-pinned workflows, ADR-0004 to ADR-0010, STRIDE model, SLOs, runbooks and a project plan under `docs/cdis/`.
+
+### Fixed
+
+- Frontend build: pinned `tailwindcss` to 3.4.19 (the v4 bump broke the v3-style config).
+- Biome: tab indentation to match the code; three `useEffect` dependency errors.
+
+### Changed
+
+- `AGENTS.md` now carries the pipeline and cloud rules; the original is kept at `docs/agriguard-base/AGENTS.md`.
+- Dependabot removed in favour of Renovate.
+
 ## [Unreleased] — Documentation Reconciliation — 2026-09-30
 
 ### Changed
